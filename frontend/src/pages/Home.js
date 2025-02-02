@@ -9,7 +9,7 @@ import { StoreContext } from '../context/StoreContext'
 
 const Home = () => {
   const [category, setCategory] = useState('All');
-  const { isLoggedIn } = useContext(StoreContext);
+  const { token } = useContext(StoreContext);
 
   return (
     <div className='max-w-[1280px] mx-auto'>
@@ -17,7 +17,7 @@ const Home = () => {
       <ExploreMenu category={category} setCategory={setCategory}/>
       <FoodDisplay category={category}/>
       <MobileApp/>
-      {isLoggedIn && <Chatbot />}
+      {token && <Chatbot />}
     </div>
   )
 }
