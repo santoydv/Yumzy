@@ -1,13 +1,19 @@
 import React from 'react';
 
-function ChatMessage({ message }) {
-    return (
-        <div className={`flex ${message.sender === "bot" ? "justify-start" : "justify-end"} mb-2`}>
-            <div className={`rounded-lg p-2 ${message.sender === "bot" ? "bg-gray-200" : "bg-blue-500 text-white"}`}>
-                {message.text}
-            </div>
-        </div>
-    );
-}
+const ChatMessage = ({ message, isBot }) => {
+  return (
+    <div className={`flex ${isBot ? 'justify-start' : 'justify-end'} mb-4`}>
+      <div
+        className={`max-w-[70%] rounded-lg p-3 ${
+          isBot 
+            ? 'bg-gray-100 text-gray-800'
+            : 'bg-[#f7983f] text-white'
+        }`}
+      >
+        <p className="text-sm">{message}</p>
+      </div>
+    </div>
+  );
+};
 
 export default ChatMessage;
