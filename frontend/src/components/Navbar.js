@@ -73,15 +73,29 @@ const Navbar = () => {
       <div className="flex items-center gap-6 relative RightContent">
         <div className="relative">
           <img
-            onClick={() => navigate("/cart")}
+            onClick={() => {
+              if (token) {
+                navigate("/cart");
+              } else {
+                alert("Please sign in to access the cart.");
+                setlogin(true);
+              }
+            }}
             src={assets.basket_icon}
             alt="basket_icon"
             className="w-[20px] h-[20px] cursor-pointer"
           />
-          <div className="w-[10px] h-[10px] bg-yellow-500 absolute rounded-full top-[-8px] right-[-6px]"></div>
+          {token && (
+            <div className="w-[10px] h-[10px] bg-yellow-500 absolute rounded-full top-[-8px] right-[-6px]"></div>
+          )}
         </div>
         {!token ? (
-          <button onClick={() => setlogin(!login)}>Sign in</button>
+          <button
+            onClick={() => setlogin(!login)}
+            className="bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition"
+          >
+            Sign in
+          </button>
         ) : (
           <div className="relative flex flex-col">
             <img

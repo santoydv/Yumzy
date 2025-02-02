@@ -12,7 +12,7 @@ const Home = () => {
   const { isLoggedIn } = useContext(StoreContext);
 
   return (
-    <div className='max-w-[1280px] mx-auto relative'>
+    <div className='max-w-[1280px] mx-auto'>
       <Header/>
       <ExploreMenu category={category} setCategory={setCategory}/>
       <FoodDisplay category={category}/>
